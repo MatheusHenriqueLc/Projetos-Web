@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfólio de TI · Enzo Noronha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --papel: #f2eee6;
+  --papel-2: #e7e1d5;
+  --tinta: #16201d;
+  --tinta-2: #4d5a55;
+  --petroleo: #0f4c5c;
+  --petroleo-2: #0a3843;
+  --mostarda: #e3a72f;
+  --linha: #d3cbbb;
+  --branco: #fbf9f4;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 1.0625rem/1.6 "Familjen Grotesk", system-ui, sans-serif; }
+a { color: inherit; }
+.shell { max-width: 1120px; margin-inline: auto; padding-inline: 1.25rem; }
+.hero { background: var(--petroleo); color: var(--branco); padding: clamp(3rem, 8vw, 6rem) 0 clamp(2.5rem, 6vw, 4rem); position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; right: -6rem; top: -6rem; width: 22rem; height: 22rem; border: 3.5rem solid var(--petroleo-2); border-radius: 50%; }
+.hero-grade { position: relative; z-index: 1; display: grid; gap: 2.5rem; align-items: end; }
+.role { font-family: "JetBrains Mono", monospace; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--mostarda); margin: 0 0 .9rem; }
+h1 { font-size: clamp(2.8rem, 9vw, 5.8rem); line-height: .95; letter-spacing: -.045em; font-weight: 700; margin: 0 0 1.25rem; }
+.intro { max-width: 42ch; font-size: 1.2rem; margin: 0; color: #d9e6e6; }
+.acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.botao-hero { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.2rem; border-radius: .5rem; font-weight: 600; text-decoration: none; transition: transform .2s var(--ease), background .2s var(--ease), color .2s var(--ease); }
+.botao-hero:hover { transform: translateY(-2px); }
+.botao-cheio { background: var(--mostarda); color: var(--tinta); }
+.botao-linha { border: 1.5px solid #7fa3aa; color: var(--branco); }
+.botao-linha:hover { background: var(--branco); color: var(--petroleo); }
+.numeros { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #3d7480; }
+.numeros div { padding: 1rem 0 0; }
+.numeros strong { display: block; font-family: "JetBrains Mono", monospace; font-size: 2rem; color: var(--mostarda); line-height: 1; }
+.numeros span { font-size: .9rem; color: #c3d6d7; }
+main { padding-block: 3rem 4rem; }
+.cabecalho-secao { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; margin-bottom: 1.25rem; }
+h2 { font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -.03em; margin: 0; }
+.cabecalho-secao p { margin: 0; color: var(--tinta-2); }
+.filters { margin-bottom: .5rem; }
+.filters label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .35rem; }
+.filters input, .filters select, .filters button { width: 100%; min-height: 2.8rem; padding: .5rem .85rem; border: 1.5px solid var(--linha); border-radius: .5rem; background: var(--branco); color: var(--tinta); font: inherit; transition: border-color .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease); }
+.filters input:focus, .filters select:focus { outline: none; border-color: var(--petroleo); box-shadow: 0 0 0 3px rgba(15, 76, 92, .18); }
+.filters button { cursor: pointer; font-weight: 600; border-color: var(--tinta); background: transparent; }
+.filters button:hover { background: var(--tinta); color: var(--branco); }
+.status { margin: .9rem 0 1.25rem; font-family: "JetBrains Mono", monospace; font-size: .9rem; color: var(--tinta-2); }
+.project { height: 100%; display: flex; flex-direction: column; background: var(--branco); border: 1.5px solid var(--linha); border-radius: .75rem; padding: 1.4rem 1.4rem 1.2rem; transition: transform .25s var(--ease), border-color .25s var(--ease); animation: entrar .45s var(--ease) both; }
+.project:hover { transform: translateY(-4px); border-color: var(--petroleo); }
+@keyframes entrar { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.topo-card { display: flex; justify-content: space-between; align-items: center; margin-bottom: .9rem; }
+.numero { font-family: "JetBrains Mono", monospace; font-size: .85rem; color: var(--tinta-2); }
+.category { font-family: "JetBrains Mono", monospace; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--petroleo); background: #dfeaea; padding: .2rem .55rem; border-radius: .35rem; margin: 0; }
+.project h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.2; letter-spacing: -.015em; margin: 0 0 .5rem; }
+.project p { margin: 0 0 .9rem; color: var(--tinta-2); }
+.stack { font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--tinta) !important; border-top: 1px dashed var(--linha); padding-top: .8rem; margin-top: auto !important; margin-bottom: .6rem !important; }
+.ver-codigo { font-weight: 600; font-size: .95rem; color: var(--petroleo); text-decoration: underline; text-decoration-color: var(--mostarda); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.ver-codigo:hover { color: var(--petroleo-2); }
+.sem-link { font-size: .9rem; color: var(--tinta-2); }
+.sobre { display: grid; gap: 2rem; margin-top: 4rem; padding-top: 2.5rem; border-top: 2px solid var(--tinta); }
+.sobre h2 { font-size: 1.8rem; }
+.sobre p { margin: .5rem 0 0; max-width: 58ch; }
+.ferramentas { list-style: none; padding: 0; margin: .25rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.ferramentas li { font-family: "JetBrains Mono", monospace; font-size: .85rem; border: 1.5px solid var(--tinta); border-radius: 2rem; padding: .3rem .8rem; }
+footer { background: var(--tinta); color: #c9d1ce; padding-block: 1.4rem; font-size: .95rem; }
+footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+footer a { color: var(--mostarda); }
+:focus-visible { outline: 3px solid var(--mostarda); outline-offset: 3px; }
+[hidden] { display: none !important; }
+[v-cloak] { display: none; }
+@media (min-width: 768px) {
+  .hero-grade { grid-template-columns: 1.6fr 1fr; }
+  .sobre { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.filters, .grid { display: grid; gap: 1rem; }
+.filters { align-items: end; }
+@media (min-width: 768px) {
+  .filters { grid-template-columns: 2fr 1.33fr .67fr; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 992px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell hero-grade">
+      <div>
+        <p class="role">Portfólio de TI · Desenvolvimento web</p>
+        <h1>Enzo Noronha</h1>
+        <p class="intro">Estudante de Análise e Desenvolvimento de Sistemas no CEUB. Construo interfaces web com HTML, CSS e JavaScript e estudo desenvolvimento backend com Java.</p>
+        <div class="acoes">
+          <a class="botao-hero botao-cheio" href="#projetos">Ver projetos</a>
+          <a class="botao-hero botao-linha" href="https://github.com/EnzoNoronhaCS" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="numeros">
+        <div><strong>7</strong><span>projetos</span></div>
+        <div><strong>3</strong><span>linguagens</span></div>
+        <div><strong>4</strong><span>categorias</span></div>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="projetos" aria-labelledby="titulo-projetos">
+      <div class="cabecalho-secao">
+        <h2 id="titulo-projetos">Projetos</h2>
+        <p>Atividades desenvolvidas na disciplina de Desenvolvimento de Interface.</p>
+      </div>
+      <div class="filters">
+        <div><label for="busca">Buscar projeto</label>
+<input id="busca" type="search" placeholder="Ex.: JavaScript"></div>
+        <div><label for="categoria">Categoria</label>
+<select id="categoria"><option value="">Todas</option><option>Páginas</option><option>Aplicações</option><option>Interatividade</option><option>Lógica</option></select></div>
+        <div><button id="limpar" type="button">Limpar filtros</button></div>
+      </div>
+      <p id="status" class="status" role="status">7 projetos encontrados</p>
+      <div id="lista" class="grid">
+        <article class="project" data-categoria="Páginas" style="animation-delay: 0ms">
+          <div class="topo-card">
+            <p class="category">Páginas</p>
+            <span class="numero">01</span>
+          </div>
+          <h3>O mundo do café</h3>
+          <p>Página informativa com cabeçalho translúcido, galeria de fotos, tabela de preparos e layout que se adapta ao celular.</p>
+          <p class="stack">HTML · CSS</p>
+          <a class="ver-codigo" href="https://github.com/EnzoNoronhaCS/Projetos_web/tree/main/primeira-pagina-html5" target="_blank" rel="noopener">Ver código</a>
+        </article>
+        <article class="project" data-categoria="Interatividade" style="animation-delay: 60ms">
+          <div class="topo-card">
+            <p class="category">Interatividade</p>
+            <span class="numero">02</span>
+          </div>
+          <h3>Balcão de classificados</h3>
+          <p>Vitrine de anúncios com busca em tempo real, filtro por categoria, itens salvos, painel de detalhes e modo noite.</p>
+          <p class="stack">HTML · CSS · JavaScript</p>
+          <span class="sem-link">Projeto em grupo</span>
+        </article>
+        <article class="project" data-categoria="Aplicações" style="animation-delay: 120ms">
+          <div class="topo-card">
+            <p class="category">Aplicações</p>
+            <span class="numero">03</span>
+          </div>
+          <h3>Calculadora de operações</h3>
+          <p>Recebe dois números e mostra soma, subtração, multiplicação e divisão, com aviso para divisão por zero.</p>
+          <p class="stack">HTML · CSS · JavaScript</p>
+          <a class="ver-codigo" href="https://github.com/EnzoNoronhaCS/Projetos_web/tree/main/aula01_JavaScript" target="_blank" rel="noopener">Ver código</a>
+        </article>
+        <article class="project" data-categoria="Aplicações" style="animation-delay: 180ms">
+          <div class="topo-card">
+            <p class="category">Aplicações</p>
+            <span class="numero">04</span>
+          </div>
+          <h3>Verificador de idade</h3>
+          <p>Valida a idade digitada e informa se a pessoa é maior ou menor de idade.</p>
+          <p class="stack">HTML · JavaScript</p>
+          <a class="ver-codigo" href="https://github.com/EnzoNoronhaCS/Projetos_web/tree/main/aula02/Lab_01" target="_blank" rel="noopener">Ver código</a>
+        </article>
+        <article class="project" data-categoria="Aplicações" style="animation-delay: 240ms">
+          <div class="topo-card">
+            <p class="category">Aplicações</p>
+            <span class="numero">05</span>
+          </div>
+          <h3>Média e situação</h3>
+          <p>Calcula a média de três notas e aponta qual campo está vazio ou fora da faixa.</p>
+          <p class="stack">HTML · CSS · JavaScript</p>
+          <a class="ver-codigo" href="https://github.com/EnzoNoronhaCS/Projetos_web/tree/main/aula02/Lab_02" target="_blank" rel="noopener">Ver código</a>
+        </article>
+        <article class="project" data-categoria="Aplicações" style="animation-delay: 300ms">
+          <div class="topo-card">
+            <p class="category">Aplicações</p>
+            <span class="numero">06</span>
+          </div>
+          <h3>Calculadora de média com funções</h3>
+          <p>Classifica o estudante em Aprovado, Recuperação ou Reprovado, com a lógica separada da interface.</p>
+          <p class="stack">HTML · CSS · JavaScript</p>
+          <a class="ver-codigo" href="https://github.com/EnzoNoronhaCS/Projetos_web/tree/main/aula03" target="_blank" rel="noopener">Ver código</a>
+        </article>
+        <article class="project" data-categoria="Lógica" style="animation-delay: 360ms">
+          <div class="topo-card">
+            <p class="category">Lógica</p>
+            <span class="numero">07</span>
+          </div>
+          <h3>Exercícios de fixação</h3>
+          <p>Variáveis, operadores e condicionais testados no console: par ou ímpar, desconto, acesso e temperatura.</p>
+          <p class="stack">JavaScript</p>
+          <a class="ver-codigo" href="https://github.com/EnzoNoronhaCS/Projetos_web/tree/main/aula02" target="_blank" rel="noopener">Ver código</a>
+        </article>
+      </div>
+    </section>
+    <section class="sobre" aria-labelledby="titulo-sobre">
+      <div>
+        <h2 id="titulo-sobre">Sobre mim</h2>
+        <p>Curso Análise e Desenvolvimento de Sistemas no CEUB, em Brasília. Trabalho desde 2022 com rotinas administrativas e financeiras, cuidando de contratos e de sistema interno, o que me aproximou da tecnologia aplicada ao dia a dia.</p>
+      </div>
+      <div>
+        <h2>Ferramentas</h2>
+        <ul class="ferramentas">
+          <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Bootstrap</li><li>Vue</li><li>Git</li><li>GitHub</li><li>VS Code</li><li>Java</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell"><span>Enzo Noronha Costa Sousa · Desenvolvimento de Interface · CEUB</span><a href="https://github.com/EnzoNoronhaCS" target="_blank" rel="noopener">github.com/EnzoNoronhaCS</a></div></footer>
+  <script>
+    function normalizar(texto) {
+      return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+    }
+
+    const busca = document.querySelector('#busca')
+    const categoria = document.querySelector('#categoria')
+    const cards = document.querySelectorAll('#lista .project')
+    const status = document.querySelector('#status')
+
+    function atualizarProjetos() {
+      const termo = normalizar(busca.value)
+      let quantidade = 0
+      for (const card of cards) {
+        const texto = [...card.querySelectorAll('.category, h3, p')].map(el => el.textContent).join(' ')
+        const corresponde = normalizar(texto).includes(termo)
+        const categoriaCorreta = !categoria.value || card.dataset.categoria === categoria.value
+        card.hidden = !(corresponde && categoriaCorreta)
+        if (!card.hidden) quantidade++
+      }
+      status.textContent = quantidade
+        ? quantidade + (quantidade === 1 ? ' projeto encontrado' : ' projetos encontrados')
+        : 'Nenhum projeto encontrado.'
+    }
+
+    busca.addEventListener('input', atualizarProjetos)
+    categoria.addEventListener('change', atualizarProjetos)
+    document.querySelector('#limpar').addEventListener('click', () => {
+      busca.value = ''
+      categoria.value = ''
+      atualizarProjetos()
+    })
+    atualizarProjetos()
+  </script>
+</body>
+</html>
